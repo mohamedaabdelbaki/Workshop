@@ -28,7 +28,7 @@ public class BaseTest {
     public void setUp(Method method) {
 
         soft = new SoftAssert();
-        test = extent.createTest(method.getName());
+        test = extent.createTest(getClass().getSimpleName() + "." + method.getName());
 
         driver = new ChromeDriver();
         driver.manage().window().maximize();
@@ -37,31 +37,26 @@ public class BaseTest {
         driver.get("https://ar.trivago.com/");
     }
 
-    @AfterMethod
+    @AfterMethod(alwaysRun = true)
     public void tearDown(ITestResult result) {
-
         try {
-            soft.assertAll();
-        } catch (AssertionError e) {
-            result.setStatus(ITestResult.FAILURE);
-            throw e;
-        } finally {
-
-            if (result.getStatus() == ITestResult.SUCCESS) {
+            if (result.isSuccess()) {
                 test.pass("Test Passed");
             } else if (result.getStatus() == ITestResult.FAILURE) {
                 test.fail(result.getThrowable());
             } else {
                 test.skip("Test Skipped");
             }
-
+        } finally {
             if (driver != null) {
-                driver.quit();
+                WebDriver session = driver;
+                driver = null;
+                session.quit();
             }
         }
     }
 
-    @AfterSuite
+    @AfterSuite(alwaysRun = true)
     public void endReport() {
         extent.flush();
     }

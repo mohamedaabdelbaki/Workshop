@@ -59,6 +59,12 @@ Change the website language to **Arabic** and verify that the home page is displ
 
 Add a hotel to favourites, verify that it appears in the favourites list, then remove it and verify that the list is empty.
 
+## Running the regression suite
+
+With JDK 25, Maven and Chrome installed, run `mvn test` from `workshop-trivago` or run `Runner/testng.xml` in IntelliJ. Open `reports/productReport.html` after the suite finishes.
+
+TestNG runs up to two classes concurrently. Each test gets a fresh browser. Methods in the same class run sequentially because they share instance fields. The tests are independent and require no priorities. Set `thread-count="1"` in the suite XML for a serial run.
+
 ## Tools & Technologies
 
 * Java
