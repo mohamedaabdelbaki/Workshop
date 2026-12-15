@@ -19,7 +19,7 @@ public class CurrencyAndLangTest extends BaseTest {
         // Step 4
         soft.assertTrue(currencyAndLanguage.arePricesInEGP(),
                 "Not all prices are displayed in EGP.");
-
+        soft.assertAll();
     }
 
     @Test
@@ -33,10 +33,7 @@ public class CurrencyAndLangTest extends BaseTest {
                 currencyAndLanguage.getPageTitle().contains("فنادق"),
                 "Home page title is not in Arabic."
         );
-
-
-
-
+        soft.assertAll();
     }
 
 

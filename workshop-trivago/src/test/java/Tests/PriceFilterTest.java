@@ -26,8 +26,6 @@ public class PriceFilterTest extends BaseTest{
                 Price.arePricesWithinRange(200, 300),
                 "Some results are outside the selected price range."
         );
-
-
-
+        soft.assertAll();
     }
 }
